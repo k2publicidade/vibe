@@ -178,6 +178,10 @@ Pensada para reunião (pular para qualquer capítulo) e para leitura sozinha.
 | Barra de progresso | Sob o cabeçalho | Acompanha a rolagem |
 | Histórico | Navegador | Cada salto entra no histórico; voltar e avançar funcionam, e o link com `#capitulo` abre direto no ponto |
 
+### Versão para apresentar
+
+Acrescente `?modo=apresentacao` ao endereço (há um link no rodapé) para esconder todo bloco que ainda tenha "A preencher". Um capítulo que fique só com o título sai da página e do menu, e a numeração é refeita. Hoje isso remove Negócio e Rodada inteiros, e a página passa de 11 para 9 capítulos. O endereço sem o parâmetro continua sendo a versão de revisão, com tudo à mostra. Conforme os campos forem preenchidos em `src/content.js`, os blocos voltam sozinhos nas duas versões. Sem JavaScript, vale sempre a versão de revisão.
+
 A ordem e os nomes dos capítulos vêm da lista `#lista-capitulos` no `index.html`; trilho, setas e marcação do capítulo atual são montados a partir dela em `src/main.js`.
 
 ## De onde vem cada informação

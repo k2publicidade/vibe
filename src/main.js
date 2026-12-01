@@ -23,6 +23,53 @@ const decode = (hash) => {
 };
 
 /* ==========================================================================
+   Versão para apresentar (?modo=apresentacao): sem os blocos ainda em aberto
+   ========================================================================== */
+const presenting = new URLSearchParams(location.search).get('modo') === 'apresentacao';
+
+function hideOpenFields() {
+  // cada bloco vai do seu título até o próximo título; com campo em aberto, sai inteiro
+  for (const title of document.querySelectorAll('main .block-title')) {
+    const block = [title];
+    for (let next = title.nextElementSibling; next && !next.matches('.block-title, .chapter__next'); next = next.nextElementSibling) block.push(next);
+    if (block.some((el) => el.querySelector('.todo'))) block.forEach((el) => el.remove());
+  }
+  for (const stray of document.querySelectorAll('main .todo')) (stray.closest('li, article, tr, p') ?? stray).remove();
+  // capítulo que ficou só com o título sai do menu e da página
+  for (const chapter of document.querySelectorAll('main > section.chapter')) {
+    if (chapter.querySelector(':scope > :not(.chapter__head, .chapter__next)')) continue;
+    document.querySelector(`#lista-capitulos a[href="#${chapter.id}"]`)?.closest('li').remove();
+    chapter.remove();
+  }
+  // numeração e passagem para o capítulo seguinte seguem a nova ordem
+  const links = [...document.querySelectorAll('#lista-capitulos a')];
+  const two = (n) => String(n).padStart(2, '0');
+  links.forEach((link, index) => {
+    const number = two(index + 1);
+    link.querySelector('.chapters__num').textContent = number;
+    const chapter = document.getElementById(link.hash.slice(1));
+    const label = chapter?.querySelector('.chapter__index');
+    if (label) { label.firstElementChild.textContent = number; label.lastElementChild.textContent = `/ ${links.length}`; }
+    const onward = chapter?.querySelector('.chapter__next a');
+    const following = links[index + 1];
+    if (!onward || !following) return;
+    if (!document.getElementById(onward.hash.slice(1))) {
+      onward.href = following.hash;
+      onward.querySelector('.chapter__next-title').textContent = following.lastChild.textContent.trim();
+    }
+    onward.querySelector('.chapter__next-num').textContent = `${two(index + 2)} / ${links.length}`;
+  });
+}
+if (presenting && document.querySelector('main .todo')) hideOpenFields();
+
+const modeLink = document.querySelector('[data-mode-link]');
+if (modeLink && (presenting || document.querySelector('main .todo'))) {
+  modeLink.textContent = presenting ? 'Ver a versão de revisão, com os campos em aberto' : 'Ver a versão para apresentar, sem os campos em aberto';
+  modeLink.href = presenting ? location.pathname : '?modo=apresentacao';
+  modeLink.closest('p').hidden = false;
+}
+
+/* ==========================================================================
    Modo de apresentação: com ou sem movimento
    ========================================================================== */
 let sceneBlocked = !('WebGL2RenderingContext' in window); // falha ou contexto perdido

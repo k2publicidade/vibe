@@ -55,7 +55,7 @@ function createRibbon(canvas, offset) {
   let frames = 0;
 
   function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.25); // fundo suave: não precisa da densidade total da tela
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width || !height || !context) return false;
