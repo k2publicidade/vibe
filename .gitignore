@@ -5,3 +5,6 @@ dist-stress/
 test-results/
 *.log
 apresentacao-video/
+
+.vercel
+.env*
