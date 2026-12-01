@@ -1,0 +1,30 @@
+{
+  "fachada": {
+    "inicio": 0.05,
+    "fim": 5.5
+  },
+  "entrada": {
+    "inicio": 5.65,
+    "fim": 14.1
+  },
+  "recepcao": {
+    "inicio": 14.25,
+    "fim": 26.97
+  },
+  "reuniao": {
+    "inicio": 27.12,
+    "fim": 36.8
+  },
+  "equipe": {
+    "inicio": 36.95,
+    "fim": 44.83
+  },
+  "convivencia": {
+    "inicio": 44.98,
+    "fim": 55.07
+  },
+  "estudio-b": {
+    "inicio": 55.22,
+    "fim": 67.1
+  }
+}
